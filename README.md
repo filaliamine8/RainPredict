@@ -13,7 +13,6 @@ Le dépôt contient :
 - un notebook complet d'analyse et d'entraînement ;
 - une application Streamlit pour la démonstration ;
 - les artefacts exportés pour l'inférence ;
-- un rapport LaTeX ;
 - les figures générées pour l'analyse et la présentation.
 
 ## Repository Contents
@@ -22,12 +21,9 @@ Le dépôt contient :
 files/
 ├── Rain_Prediction_Paris_COMPLET.ipynb
 ├── app_streamlit.py
-├── rapport.tex
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
-├── screenshot.png
-├── paris_weather_daily.csv
 ├── best_model.pkl
 ├── scaler.pkl
 ├── feature_columns.pkl
@@ -87,15 +83,15 @@ La démarche suivie est la suivante :
 
 Les métriques ci-dessous proviennent du fichier `model_metrics.json` généré par le notebook.
 
-| Model | Accuracy | F1-Score | ROC-AUC | Brier |
-|---|---:|---:|---:|---:|
-| XGBoost (Optuna+Cal) | 0.7577 | 0.7773 | **0.8435** | **0.1631** |
-| XGBoost (Optuna) | 0.7599 | **0.7780** | 0.8414 | 0.1643 |
-| RF (Optuna) | 0.7577 | 0.7718 | 0.8355 | 0.1652 |
-| Logistic Regression | **0.7621** | 0.7741 | 0.8345 | 0.1680 |
-| Random Forest | 0.7555 | 0.7748 | 0.8345 | 0.1674 |
-| XGBoost | 0.7489 | 0.7711 | 0.8312 | 0.1862 |
-| Decision Tree | 0.7048 | 0.7197 | 0.6917 | 0.2630 |
+| Model                |   Accuracy |   F1-Score |    ROC-AUC |      Brier |
+| -------------------- | ---------: | ---------: | ---------: | ---------: |
+| XGBoost (Optuna+Cal) |     0.7577 |     0.7773 | **0.8435** | **0.1631** |
+| XGBoost (Optuna)     |     0.7599 | **0.7780** |     0.8414 |     0.1643 |
+| RF (Optuna)          |     0.7577 |     0.7718 |     0.8355 |     0.1652 |
+| Logistic Regression  | **0.7621** |     0.7741 |     0.8345 |     0.1680 |
+| Random Forest        |     0.7555 |     0.7748 |     0.8345 |     0.1674 |
+| XGBoost              |     0.7489 |     0.7711 |     0.8312 |     0.1862 |
+| Decision Tree        |     0.7048 |     0.7197 |     0.6917 |     0.2630 |
 
 Key takeaways:
 
@@ -196,20 +192,6 @@ Installer les dépendances :
 pip install -r requirements.txt
 ```
 
-### Optional TensorFlow Setup
-
-La partie principale du projet fonctionne sans TensorFlow. Si vous voulez tester le volet RNN :
-
-```bash
-pip install tensorflow
-```
-
-Sur Mac Apple Silicon :
-
-```bash
-pip install tensorflow-macos tensorflow-metal
-```
-
 ## Running the Project
 
 ### 1. Launch the Notebook
@@ -254,43 +236,3 @@ Le projet inclut une première couche MLOps :
 - application Streamlit qui recharge les artefacts générés par le notebook.
 
 Ce n'est pas une infrastructure industrielle complète, mais une base propre et cohérente pour un projet académique ou de portfolio.
-
-## Upload to GitHub
-
-Depuis le dossier du projet :
-
-```bash
-git init
-git add .
-git commit -m "Initial commit"
-git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repository>.git
-git push -u origin main
-```
-
-### Create the Repository on GitHub
-
-1. Aller sur GitHub.
-2. Cliquer sur `New repository`.
-3. Choisir un nom clair, par exemple `rain-prediction-paris`.
-4. Ne pas initialiser le dépôt avec un autre `README` si vous poussez celui-ci.
-5. Copier l'URL du dépôt et l'utiliser dans `git remote add origin ...`.
-
-### After the First Push
-
-Vérifier que :
-
-- le `README.md` s'affiche correctement ;
-- `screenshot.png` apparaît en haut de la page ;
-- les images du dossier `figures/` se chargent correctement ;
-- les fichiers inutiles ne sont pas présents grâce au `.gitignore`.
-
-## Presentation Angle
-
-Pour présenter le projet de manière claire :
-
-- expliquer d'abord le problème métier ;
-- montrer que la validation est temporelle et non aléatoire ;
-- insister sur le rôle du feature engineering ;
-- comparer un modèle simple et un modèle plus avancé ;
-- conclure avec Streamlit et MLflow pour montrer la continuité entre analyse et démonstration.
