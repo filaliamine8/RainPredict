@@ -1,0 +1,51 @@
+{
+  "Logistic Regression": {
+    "Accuracy": 0.7621,
+    "F1-Score": 0.7741,
+    "ROC-AUC": 0.8345,
+    "Brier": 0.168,
+    "Type": "Lin\u00e9aire"
+  },
+  "Decision Tree": {
+    "Accuracy": 0.7048,
+    "F1-Score": 0.7197,
+    "ROC-AUC": 0.6917,
+    "Brier": 0.263,
+    "Type": "Arbre"
+  },
+  "Random Forest": {
+    "Accuracy": 0.7555,
+    "F1-Score": 0.7748,
+    "ROC-AUC": 0.8345,
+    "Brier": 0.1674,
+    "Type": "Ensemble"
+  },
+  "XGBoost": {
+    "Accuracy": 0.7489,
+    "F1-Score": 0.7711,
+    "ROC-AUC": 0.8312,
+    "Brier": 0.1862,
+    "Type": "Boosting"
+  },
+  "XGBoost (Optuna)": {
+    "Accuracy": 0.7599,
+    "F1-Score": 0.778,
+    "ROC-AUC": 0.8414,
+    "Brier": 0.1643,
+    "Type": "Boosting+Optuna"
+  },
+  "RF (Optuna)": {
+    "Accuracy": 0.7577,
+    "F1-Score": 0.7718,
+    "ROC-AUC": 0.8355,
+    "Brier": 0.1652,
+    "Type": "Ensemble+Optuna"
+  },
+  "XGBoost (Optuna+Cal)": {
+    "Accuracy": 0.7577,
+    "F1-Score": 0.7773,
+    "ROC-AUC": 0.8435,
+    "Brier": 0.1631,
+    "Type": "Boosting+Optuna"
+  }
+}
